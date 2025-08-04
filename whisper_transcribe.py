@@ -11,6 +11,22 @@ def add_linebreaks(text):
     return re.sub(r'(?<=[.!?])\s+(?=[A-ZÅÄÖ])', '\n', text)
 
 
+def format_mmss(seconds):
+    mins = int(seconds // 60)
+    secs = int(seconds % 60)
+    return f"{mins:02}:{secs:02}"
+
+
+def format_by_segment(segments):
+    text = ""
+    for s in segments:
+        start = format_mmss(s["start"])
+        text += f"[{start}]\n"
+        text += add_linebreaks(s["text"])
+        text += "\n\n"
+    return text
+
+
 def main():
     parser = argparse.ArgumentParser(description="Transcribe audio/video with Whisper.")
     parser.add_argument("input_file", help="Path to the audio/video file.")
@@ -29,10 +45,11 @@ def main():
     print(f"Loading Whisper model: {model_name}")
     model = whisper.load_model(model_name)
 
-    # --- Start timing ---
+    # --- Start timing for transcription ---
     start_time = time.time()
 
     # --- Transcribe ---
+    print("Transcribing...")
     result = model.transcribe(input_path)
 
     # --- End timing ---
@@ -41,7 +58,7 @@ def main():
     duration_min = round(duration_sec / 60)
 
     # --- Format transcript text ---
-    formatted_text = add_linebreaks(result["text"])
+    formatted_text = format_by_segment(result["segments"])
 
     # --- Determine output path ---
     if args.output_file:

@@ -7,6 +7,7 @@ This minimal Python script uses OpenAI's [Whisper](https://github.com/openai/whi
 - Simple CLI interface
 - Optional model selection (`base`, `small`, `medium`, `large`, etc.)
 - Automatically names the output file if none is provided
+- **Inserts mm:ss timestamp before each segment**
 - **Inserts line breaks between sentences**
 - Outputs a plain `.txt` file
 
@@ -38,8 +39,13 @@ This minimal Python script uses OpenAI's [Whisper](https://github.com/openai/whi
     --model MODEL_NAME          # Specify a Whisper model (default: turbo)
 
 ### Expected result in the output file
+    [mm:ss]
     This is the first sentence.
     Here comes the second one.
+    And so on...
+
+    [mm:ss]
+    This is the first sentence of the second segment.
     And so on...
 
 ## Notes
