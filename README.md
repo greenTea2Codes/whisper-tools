@@ -1,15 +1,14 @@
-# Whisper Transcriber MVP
+# Whisper Transcriber Scripts
 
-This minimal Python script uses OpenAI's [Whisper](https://github.com/openai/whisper) to transcribe an audio or video file into readable text. It automatically formats the transcript with line breaks after each sentence for improved readability.
+These Python scripts use OpenAI's [Whisper](https://github.com/openai/whisper) to transcribe audio or video file(s) into readable text. It automatically formats the transcript with a segment timestamp and line breaks after each sentence for improved readability.
 
 ## Features
 
 - Simple CLI interface
 - Optional model selection (`base`, `small`, `medium`, `large`, etc.)
-- Automatically names the output file if none is provided
 - **Inserts mm:ss timestamp before each segment**
 - **Inserts line breaks between sentences**
-- Outputs a plain `.txt` file
+- Outputs transcription as a plain `.txt` file
 
 ## Installation
 
@@ -28,14 +27,14 @@ This minimal Python script uses OpenAI's [Whisper](https://github.com/openai/whi
     pip install -r requirements.txt
     ```
 
-## Usage
+## Transcribe a single file
 
     python whisper_transcribe.py path/to/your_file.mp4
 
 
 
 ### Optional arguments
-    --output_file OUTPUT_PATH   # Save the transcript to a custom location. If not specified, it uses [model]_[timestamp]_[transcription duration in minutes].txt
+    --output_file OUTPUT_PATH   # Save the transcript to a custom location. If not specified, it uses [model]_[timestamp]_[transcription duration in minutes].txt and saves the file under the same directory of the video/audio file
     --model MODEL_NAME          # Specify a Whisper model (default: turbo)
 
 ### Expected result in the output file
@@ -48,12 +47,20 @@ This minimal Python script uses OpenAI's [Whisper](https://github.com/openai/whi
     This is the first sentence of the second segment.
     And so on...
 
+## Transcribe multiple audios/videos
+
+    python whisper_transcribe_batch.py folder/path/to/your_files
+
+### Optional arguments
+    --output_folder OUTPUT_PATH   # If not specified, it uses [video/audio file name].txt and saves the transcript in the same directory as the input file.
+    --model MODEL_NAME          # Specify a Whisper model (default: turbo)
+
 ## Notes
-- The script does not perform speaker diarization (it won’t detect who said what).
+- The scripts do not perform speaker diarization (it won’t detect who said what).
 - The "turbo" model must be supported in your Whisper environment or replaced with one of the official models like "base", "small", "medium", or "large".
 - You may encounter **out of memory errors** if your **GPU or system RAM is insufficient**, especially when using larger models (e.g., `medium`, `large`). In that case, try a smaller model like `base` or `small`.
 
-## Requirements (tested)
+## Requirements (tested in Ubuntu)
 - Python 3.12
 - ffmpeg (for decoding audio/video)
 - See requirements.txt for Python dependencies
