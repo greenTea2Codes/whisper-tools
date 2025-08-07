@@ -3,7 +3,7 @@ import os
 import time
 from datetime import datetime
 import argparse
-from transcript_utils import format_by_segment
+from transcript_utils import format_by_segment, whisper_config
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
 
     # --- Transcribe ---
     print("Transcribing...")
-    result = model.transcribe(input_path)
+    result = model.transcribe(input_path, **whisper_config)
 
     # --- End timing ---
     end_time = time.time()

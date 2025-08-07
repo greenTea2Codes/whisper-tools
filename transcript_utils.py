@@ -1,6 +1,13 @@
 import re
 
 
+whisper_config = {
+    "beam_size": 3, # 5 might drop more details
+    "temperature": 0.0,
+    "fp16": False,
+}
+
+
 def add_linebreaks(text):
     """Add a newline after sentence-ending punctuation followed by a space and capital letter."""
     return re.sub(r'(?<=[.!?])\s+(?=[A-ZÅÄÖ])', '\n', text)

@@ -2,12 +2,12 @@ from datetime import datetime
 import whisper
 import os
 import argparse
-from transcript_utils import format_by_segment
+from transcript_utils import format_by_segment, whisper_config
 
 
 def transcribe_file(model, input_path, output_path):
     print(f"Transcribing: {os.path.basename(input_path)}")
-    result = model.transcribe(input_path)
+    result = model.transcribe(input_path, **whisper_config)
     formatted_text = format_by_segment(result["segments"])
 
     with open(output_path, "w", encoding="utf-8") as f:
